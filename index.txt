@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutri Mayra Carvalho | Emagrecimento e Saúde Feminina</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #8fa89b; /* Verde oliva suave/empático */
+            --primary-dark: #6e8579;
+            --text-dark: #2c3e35;
+            --text-light: #fff;
+            --bg-light: #f9fbf9;
+            --bg-accent: #f1f5f2;
+            --accent: #d4af37; /* Toque dourado sutil para o premium */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--text-light);
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(143, 168, 155, 0.3);
+            text-align: center;
+        }
+
+        .btn-cta:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(143, 168, 155, 0.5);
+        }
+
+        /* --- HERO SECTION --- */
+        header {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #fdfefe 0%, #edf2ef 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-text h1 {
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .hero-text h1 span {
+            font-style: italic;
+            color: var(--primary);
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #556b60;
+        }
+
+        .hero-img {
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-img img {
+            width: 320px;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 8px solid var(--text-light);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        /* --- ESPECIALIDADES --- */
+        .specialties {
+            padding: 80px 0;
+            background-color: var(--text-light);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: #777;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .spec-card {
+            background-color: var(--bg-light);
+            padding: 40px 30px;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+
+        .spec-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .spec-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .spec-card p {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        /* --- METODOLOGIA / CONSULTA --- */
+        .method {
+            padding: 80px 0;
+            background-color: var(--bg-accent);
+        }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .method-img img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+        }
+
+        .method-steps .step {
+            margin-bottom: 30px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .step-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .step-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .step-content p {
+            font-size: 0.95rem;
+            color: #556b60;
+        }
+
+        /* --- SOBRE A NUTRI --- */
+        .about {
+            padding: 80px 0;
+            background-color: var(--text-light);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: #556b60;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .about-tag {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-top: 30px;
+        }
+
+        /* --- CTA FOOTER --- */
+        .cta-block {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--text-dark) 100%);
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .cta-block h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-block p {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-block .btn-cta {
+            background-color: var(--text-light);
+            color: var(--text-dark);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-block .btn-cta:hover {
+            background-color: var(--bg-accent);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background-color: #1e2b24;
+            color: #8fa89b;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+            .hero-grid, .spec-grid, .method-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .hero-text {
+                text-align: center;
+            }
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            .hero-img {
+                order: -1;
+            }
+            .hero-img img {
+                width: 250px;
+                height: 250px;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header>
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>Nutrição Humana, Empática e para <span>Mulheres Reais</span></h1>
+                <p>Olá, sou a Nutri Mayra Carvalho. Há 14 anos ajudo mulheres a recuperarem a sua melhor versão através de um tratamento individualizado, focado na raiz do problema e sem restrições malucas. Agora é a sua vez.</p>
+                <a href="https://api.whatsapp.com/send?phone=5532991449538&text=Nutri,%20decidi%20mudar.%20Quero%20mais%20informa%C3%A7%C3%B5es" class="btn-cta" target="_blank">Agendar Minha Consulta</a>
+            </div>
+            <div class="hero-img">
+                <!-- Foto de perfil da Mayra extraída da imagem image_7d44bf.png -->
+                <img src="expert.jpg" alt="Nutri Mayra Carvalho">
+            </div>
+        </div>
+    </header>
+
+    <!-- TRÊS PILARES / ESPECIALIDADES -->
+    <section class="specialties">
+        <div class="container">
+            <h2 class="section-title">Minhas Especialidades</h2>
+            <p class="section-subtitle">Tratamento direcionado para as suas necessidades</p>
+            
+            <div class="spec-grid">
+                <div class="spec-card">
+                    <h3>Emagrecimento</h3>
+                    <p>Estratégias personalizadas e sustentáveis para que você perca peso comendo o que gosta, respeitando a sua rotina e o seu metabolismo.</p>
+                </div>
+                <div class="spec-card">
+                    <h3>Menopausa</h3>
+                    <p>Alívio dos sintomas, regulação do bem-estar e modulação nutricional para você passar por essa fase com leveza, energia e disposição.</p>
+                </div>
+                <div class="spec-card">
+                    <h3>Lipedema</h3>
+                    <p>Protocolos alimentares anti-inflamatórios específicos para reduzir dores, o inchaço e melhorar drasticamente a qualidade de vida.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- METODOLOGIA / COMO FUNCIONA -->
+    <section class="method">
+        <div class="container method-grid">
+            <div class="method-img">
+                <!-- Imagem representando o atendimento / consulta clínica -->
+                <img src="consulta.jpg" alt="Consulta com Nutri Mayra Carvalho">
+            </div>
+            <div class="method-steps">
+                <h2 class="section-title" style="margin-bottom: 40px;">O Seu Acompanhamento</h2>
+                
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Mapeamento Clínico Completo</h3>
+                        <p>Análise profunda dos seus exames, histórico de saúde, rotina e queixas principais para entender o seu corpo como um todo.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Plano Alimentar Adaptado</h3>
+                        <p>Nada de cardápios de gaveta. Você recebe uma estratégia viável, feita exclusivamente para a sua realidade e paladar.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>Suporte e Acolhimento</h3>
+                        <p>Você não estará sozinha. Estarei ao seu lado durante o processo guiando com empatia, foco na prática e bom humor.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE A EXPERT -->
+    <section class="about">
+        <div class="container about-content">
+            <h2 class="section-title">Quem é a Mayra Carvalho?</h2>
+            <p class="section-subtitle">Juiz de Fora - MG</p>
+            <p>Sou guiada por Deus e vivo a minha profissão com o propósito de transformar vidas através da nutrição com empatia. Com 14 anos de experiência clínica, entendi que tratar de mulheres reais exige olhar além do prato: exige entender suas dores, hormônios e fases da vida.</p>
+            <p>Meu papel é te entregar o caminho exato e descomplicado para você atingir seus objetivos de saúde, reconquistar sua autoestima e viver com vitalidade.</p>
+            <div class="about-tag">"Guiada por Deus, vivendo com empatia e bom humor."</div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-block">
+        <div class="container">
+            <h2>Pronta para dar o próximo passo?</h2>
+            <p>As vagas para atendimento presencial em Juiz de Fora e online são limitadas para garantir o seu acompanhamento de perto. Clique abaixo e fale direto comigo pelo WhatsApp.</p>
+            <a href="https://api.whatsapp.com/send?phone=5532991449538&text=Nutri,%20decidi%20mudar.%20Quero%20mais%20informa%C3%A7%C3%B5es" class="btn-cta" target="_blank">Quero Mudar Minha Saúde</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Nutri Mayra Carvalho. Todos os direitos reservados.</p>
+            <p style="font-size: 0.75rem; margin-top: 5px; opacity: 0.6;">Avenida Barão do Rio Branco, 2288 / Sala 1801 - Centro, Juiz de Fora - MG</p>
+        </div>
+    </footer>
+
+</body>
+</html>
